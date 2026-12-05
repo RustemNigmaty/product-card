@@ -1,0 +1,25 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Rustem",
+      "surname": "Nigmati",
+      "email": "nigmatir@gmail.com",
+      "age": 48
+    },
+    {
+      "id": 2,
+      "name": "Bohdan",
+      "surname": "Sidoroff",
+      "email": "sidoroffb@gmail.com",
+      "age": 28
+    },
+    {
+      "id": 3,
+      "name": "Vlad",
+      "surname": "Nemoff",
+      "email": "nemoffb@gmail.com",
+      "age": 38
+    }
+  ]
+}
