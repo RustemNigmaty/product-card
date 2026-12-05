@@ -8,11 +8,7 @@ app.append(statusElement, cardsContainer, controlsContainer);
 
 function getUsersFromStorage() {
   const data = localStorage.getItem(STORAGE_KEY);
-  if (data) {
-    return JSON.parse(data);
-  } else {
-    return null;
-  }
+  return data ? JSON.parse(data) : null;
 }
 
 function saveUsersToStorage(users) {
@@ -60,16 +56,18 @@ function renderUsers(users) {
     `;
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Удалить";
-    deleteBtn.addEventListener("click", () => {
-      const currentUsers = getUsersFromStorage() || [];
-      const updatedUsers = currentUsers.filter((item) => item.id !== user.id);
-      saveUsersToStorage(updatedUsers);
-      statusElement.textContent = "";
-      renderUsers(updatedUsers);
-    });
+    deleteBtn.addEventListener("click", () => deleteUser(user.id));
     card.append(deleteBtn);
     cardsContainer.append(card);
   });
+}
+
+function deleteUser(id) {
+  const currentUsers = getUsersFromStorage() || [];
+  const updatedUsers = currentUsers.filter((item) => item.id !== id);
+  saveUsersToStorage(updatedUsers);
+  statusElement.textContent = "";
+  renderUsers(updatedUsers);
 }
 
 async function init() {
